@@ -1,0 +1,132 @@
+/* Tablefinder design tokens: stitch_tablefinder_bangalore_restaurant_recommender/DESIGN.md */
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+
+  --color-background: #151311;
+  --color-surface: #151311;
+  --color-surface-container-lowest: #100e0c;
+  --color-surface-container-low: #1d1b19;
+  --color-surface-container: #211f1d;
+  --color-surface-container-high: #2c2927;
+  --color-surface-container-highest: #373432;
+  --color-on-surface: #e8e1dd;
+  --color-on-surface-variant: #d6c4b0;
+  --color-outline: #9e8e7c;
+  --color-outline-variant: #514536;
+  --color-primary: #ffc16c;
+  --color-primary-container: #e8a33d;
+  --color-on-primary-fixed: #2a1800;
+  --color-secondary: #afd18c;
+  --color-secondary-container: #324e18;
+  --color-error: #ffb4ab;
+  --color-paprika: #c2452d;
+  --color-info: #d6c4b0;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.04em;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.06em;
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-on-surface font-sans text-body-md antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-container);
+    outline-offset: 2px;
+  }
+}
+
+@utility candle-glow {
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 0%,
+    rgba(232, 163, 61, 0.11) 0%,
+    rgba(232, 163, 61, 0) 75%
+  );
+}
+
+@utility card {
+  @apply bg-surface-container-low border border-outline-variant rounded-xl shadow-card;
+}
+
+@utility field {
+  @apply w-full bg-surface border border-outline-variant rounded-xl px-3 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:outline-none;
+}
+
+@utility field-label {
+  @apply flex items-center gap-2 text-label-md text-outline;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(232, 163, 61, 0.08), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
