@@ -1,0 +1,1112 @@
+{
+  "restaurant_count": 12449,
+  "budget_thresholds": {
+    "low_max": 300,
+    "medium_max": 600
+  },
+  "locations": [
+    {
+      "name": "BTM",
+      "count": 725
+    },
+    {
+      "name": "Banashankari",
+      "count": 294
+    },
+    {
+      "name": "Banaswadi",
+      "count": 208
+    },
+    {
+      "name": "Bannerghatta Road",
+      "count": 475
+    },
+    {
+      "name": "Basavanagudi",
+      "count": 211
+    },
+    {
+      "name": "Basaveshwara Nagar",
+      "count": 105
+    },
+    {
+      "name": "Bellandur",
+      "count": 360
+    },
+    {
+      "name": "Bommanahalli",
+      "count": 98
+    },
+    {
+      "name": "Brigade Road",
+      "count": 131
+    },
+    {
+      "name": "Brookefield",
+      "count": 176
+    },
+    {
+      "name": "CV Raman Nagar",
+      "count": 44
+    },
+    {
+      "name": "Central Bangalore",
+      "count": 2
+    },
+    {
+      "name": "Church Street",
+      "count": 56
+    },
+    {
+      "name": "City Market",
+      "count": 45
+    },
+    {
+      "name": "Commercial Street",
+      "count": 44
+    },
+    {
+      "name": "Cunningham Road",
+      "count": 49
+    },
+    {
+      "name": "Domlur",
+      "count": 100
+    },
+    {
+      "name": "East Bangalore",
+      "count": 22
+    },
+    {
+      "name": "Ejipura",
+      "count": 65
+    },
+    {
+      "name": "Electronic City",
+      "count": 731
+    },
+    {
+      "name": "Frazer Town",
+      "count": 192
+    },
+    {
+      "name": "HBR Layout",
+      "count": 45
+    },
+    {
+      "name": "HSR",
+      "count": 705
+    },
+    {
+      "name": "Hebbal",
+      "count": 8
+    },
+    {
+      "name": "Hennur",
+      "count": 65
+    },
+    {
+      "name": "Hosur Road",
+      "count": 16
+    },
+    {
+      "name": "ITPL Main Road, Whitefield",
+      "count": 48
+    },
+    {
+      "name": "Indiranagar",
+      "count": 523
+    },
+    {
+      "name": "Infantry Road",
+      "count": 15
+    },
+    {
+      "name": "JP Nagar",
+      "count": 523
+    },
+    {
+      "name": "Jakkur",
+      "count": 1
+    },
+    {
+      "name": "Jalahalli",
+      "count": 22
+    },
+    {
+      "name": "Jayanagar",
+      "count": 365
+    },
+    {
+      "name": "Jeevan Bhima Nagar",
+      "count": 78
+    },
+    {
+      "name": "KR Puram",
+      "count": 13
+    },
+    {
+      "name": "Kaggadasapura",
+      "count": 58
+    },
+    {
+      "name": "Kalyan Nagar",
+      "count": 240
+    },
+    {
+      "name": "Kammanahalli",
+      "count": 183
+    },
+    {
+      "name": "Kanakapura Road",
+      "count": 10
+    },
+    {
+      "name": "Kengeri",
+      "count": 1
+    },
+    {
+      "name": "Koramangala",
+      "count": 9
+    },
+    {
+      "name": "Koramangala 1st Block",
+      "count": 165
+    },
+    {
+      "name": "Koramangala 2nd Block",
+      "count": 10
+    },
+    {
+      "name": "Koramangala 3rd Block",
+      "count": 23
+    },
+    {
+      "name": "Koramangala 4th Block",
+      "count": 130
+    },
+    {
+      "name": "Koramangala 5th Block",
+      "count": 264
+    },
+    {
+      "name": "Koramangala 6th Block",
+      "count": 153
+    },
+    {
+      "name": "Koramangala 7th Block",
+      "count": 143
+    },
+    {
+      "name": "Koramangala 8th Block",
+      "count": 45
+    },
+    {
+      "name": "Kumaraswamy Layout",
+      "count": 84
+    },
+    {
+      "name": "Langford Town",
+      "count": 2
+    },
+    {
+      "name": "Lavelle Road",
+      "count": 55
+    },
+    {
+      "name": "MG Road",
+      "count": 92
+    },
+    {
+      "name": "Magadi Road",
+      "count": 23
+    },
+    {
+      "name": "Majestic",
+      "count": 84
+    },
+    {
+      "name": "Malleshwaram",
+      "count": 237
+    },
+    {
+      "name": "Marathahalli",
+      "count": 683
+    },
+    {
+      "name": "Mysore Road",
+      "count": 13
+    },
+    {
+      "name": "Nagarbhavi",
+      "count": 4
+    },
+    {
+      "name": "Nagawara",
+      "count": 104
+    },
+    {
+      "name": "New BEL Road",
+      "count": 308
+    },
+    {
+      "name": "North Bangalore",
+      "count": 6
+    },
+    {
+      "name": "Old Airport Road",
+      "count": 142
+    },
+    {
+      "name": "Old Madras Road",
+      "count": 9
+    },
+    {
+      "name": "Peenya",
+      "count": 1
+    },
+    {
+      "name": "RT Nagar",
+      "count": 52
+    },
+    {
+      "name": "Race Course Road",
+      "count": 30
+    },
+    {
+      "name": "Rajajinagar",
+      "count": 238
+    },
+    {
+      "name": "Rajarajeshwari Nagar",
+      "count": 2
+    },
+    {
+      "name": "Rammurthy Nagar",
+      "count": 19
+    },
+    {
+      "name": "Residency Road",
+      "count": 82
+    },
+    {
+      "name": "Richmond Road",
+      "count": 88
+    },
+    {
+      "name": "Sadashiv Nagar",
+      "count": 32
+    },
+    {
+      "name": "Sahakara Nagar",
+      "count": 45
+    },
+    {
+      "name": "Sanjay Nagar",
+      "count": 47
+    },
+    {
+      "name": "Sankey Road",
+      "count": 13
+    },
+    {
+      "name": "Sarjapur Road",
+      "count": 338
+    },
+    {
+      "name": "Seshadripuram",
+      "count": 58
+    },
+    {
+      "name": "Shanti Nagar",
+      "count": 75
+    },
+    {
+      "name": "Shivajinagar",
+      "count": 59
+    },
+    {
+      "name": "South Bangalore",
+      "count": 28
+    },
+    {
+      "name": "St. Marks Road",
+      "count": 35
+    },
+    {
+      "name": "Thippasandra",
+      "count": 72
+    },
+    {
+      "name": "Ulsoor",
+      "count": 115
+    },
+    {
+      "name": "Uttarahalli",
+      "count": 11
+    },
+    {
+      "name": "Varthur Main Road, Whitefield",
+      "count": 45
+    },
+    {
+      "name": "Vasanth Nagar",
+      "count": 54
+    },
+    {
+      "name": "Vijay Nagar",
+      "count": 58
+    },
+    {
+      "name": "West Bangalore",
+      "count": 4
+    },
+    {
+      "name": "Whitefield",
+      "count": 885
+    },
+    {
+      "name": "Wilson Garden",
+      "count": 50
+    },
+    {
+      "name": "Yelahanka",
+      "count": 4
+    },
+    {
+      "name": "Yeshwantpur",
+      "count": 69
+    }
+  ],
+  "areas": [
+    {
+      "name": "BTM",
+      "count": 2174
+    },
+    {
+      "name": "Banashankari",
+      "count": 600
+    },
+    {
+      "name": "Bannerghatta Road",
+      "count": 1079
+    },
+    {
+      "name": "Basavanagudi",
+      "count": 853
+    },
+    {
+      "name": "Bellandur",
+      "count": 797
+    },
+    {
+      "name": "Brigade Road",
+      "count": 1093
+    },
+    {
+      "name": "Brookefield",
+      "count": 1017
+    },
+    {
+      "name": "Church Street",
+      "count": 1078
+    },
+    {
+      "name": "Electronic City",
+      "count": 738
+    },
+    {
+      "name": "Frazer Town",
+      "count": 846
+    },
+    {
+      "name": "HSR",
+      "count": 1158
+    },
+    {
+      "name": "Indiranagar",
+      "count": 1111
+    },
+    {
+      "name": "JP Nagar",
+      "count": 1406
+    },
+    {
+      "name": "Jayanagar",
+      "count": 1680
+    },
+    {
+      "name": "Kalyan Nagar",
+      "count": 825
+    },
+    {
+      "name": "Kammanahalli",
+      "count": 839
+    },
+    {
+      "name": "Koramangala 4th Block",
+      "count": 1830
+    },
+    {
+      "name": "Koramangala 5th Block",
+      "count": 1853
+    },
+    {
+      "name": "Koramangala 6th Block",
+      "count": 1711
+    },
+    {
+      "name": "Koramangala 7th Block",
+      "count": 1894
+    },
+    {
+      "name": "Lavelle Road",
+      "count": 1095
+    },
+    {
+      "name": "MG Road",
+      "count": 1131
+    },
+    {
+      "name": "Malleshwaram",
+      "count": 772
+    },
+    {
+      "name": "Marathahalli",
+      "count": 1041
+    },
+    {
+      "name": "New BEL Road",
+      "count": 456
+    },
+    {
+      "name": "Old Airport Road",
+      "count": 885
+    },
+    {
+      "name": "Rajajinagar",
+      "count": 700
+    },
+    {
+      "name": "Residency Road",
+      "count": 1009
+    },
+    {
+      "name": "Sarjapur Road",
+      "count": 777
+    },
+    {
+      "name": "Whitefield",
+      "count": 1040
+    }
+  ],
+  "cuisines": [
+    {
+      "name": "afghan",
+      "count": 12
+    },
+    {
+      "name": "african",
+      "count": 2
+    },
+    {
+      "name": "american",
+      "count": 218
+    },
+    {
+      "name": "andhra",
+      "count": 482
+    },
+    {
+      "name": "arabian",
+      "count": 247
+    },
+    {
+      "name": "asian",
+      "count": 214
+    },
+    {
+      "name": "assamese",
+      "count": 4
+    },
+    {
+      "name": "australian",
+      "count": 1
+    },
+    {
+      "name": "awadhi",
+      "count": 6
+    },
+    {
+      "name": "bakery",
+      "count": 715
+    },
+    {
+      "name": "bar food",
+      "count": 6
+    },
+    {
+      "name": "bbq",
+      "count": 153
+    },
+    {
+      "name": "belgian",
+      "count": 2
+    },
+    {
+      "name": "bengali",
+      "count": 140
+    },
+    {
+      "name": "beverages",
+      "count": 1153
+    },
+    {
+      "name": "bihari",
+      "count": 19
+    },
+    {
+      "name": "biryani",
+      "count": 1738
+    },
+    {
+      "name": "bohri",
+      "count": 1
+    },
+    {
+      "name": "british",
+      "count": 2
+    },
+    {
+      "name": "bubble tea",
+      "count": 2
+    },
+    {
+      "name": "burger",
+      "count": 401
+    },
+    {
+      "name": "burmese",
+      "count": 7
+    },
+    {
+      "name": "cafe",
+      "count": 732
+    },
+    {
+      "name": "cantonese",
+      "count": 1
+    },
+    {
+      "name": "charcoal chicken",
+      "count": 34
+    },
+    {
+      "name": "chettinad",
+      "count": 43
+    },
+    {
+      "name": "chinese",
+      "count": 3587
+    },
+    {
+      "name": "coffee",
+      "count": 26
+    },
+    {
+      "name": "continental",
+      "count": 936
+    },
+    {
+      "name": "desserts",
+      "count": 1252
+    },
+    {
+      "name": "drinks only",
+      "count": 5
+    },
+    {
+      "name": "european",
+      "count": 107
+    },
+    {
+      "name": "fast food",
+      "count": 2130
+    },
+    {
+      "name": "finger food",
+      "count": 179
+    },
+    {
+      "name": "french",
+      "count": 19
+    },
+    {
+      "name": "german",
+      "count": 2
+    },
+    {
+      "name": "goan",
+      "count": 13
+    },
+    {
+      "name": "greek",
+      "count": 4
+    },
+    {
+      "name": "grill",
+      "count": 4
+    },
+    {
+      "name": "gujarati",
+      "count": 22
+    },
+    {
+      "name": "healthy food",
+      "count": 194
+    },
+    {
+      "name": "hot dogs",
+      "count": 2
+    },
+    {
+      "name": "hyderabadi",
+      "count": 94
+    },
+    {
+      "name": "ice cream",
+      "count": 471
+    },
+    {
+      "name": "indonesian",
+      "count": 13
+    },
+    {
+      "name": "iranian",
+      "count": 4
+    },
+    {
+      "name": "italian",
+      "count": 555
+    },
+    {
+      "name": "japanese",
+      "count": 46
+    },
+    {
+      "name": "jewish",
+      "count": 1
+    },
+    {
+      "name": "juices",
+      "count": 299
+    },
+    {
+      "name": "kashmiri",
+      "count": 16
+    },
+    {
+      "name": "kebab",
+      "count": 245
+    },
+    {
+      "name": "kerala",
+      "count": 313
+    },
+    {
+      "name": "konkan",
+      "count": 10
+    },
+    {
+      "name": "korean",
+      "count": 23
+    },
+    {
+      "name": "lebanese",
+      "count": 30
+    },
+    {
+      "name": "lucknowi",
+      "count": 11
+    },
+    {
+      "name": "maharashtrian",
+      "count": 36
+    },
+    {
+      "name": "malaysian",
+      "count": 17
+    },
+    {
+      "name": "malwani",
+      "count": 1
+    },
+    {
+      "name": "mangalorean",
+      "count": 126
+    },
+    {
+      "name": "mediterranean",
+      "count": 89
+    },
+    {
+      "name": "mexican",
+      "count": 109
+    },
+    {
+      "name": "middle eastern",
+      "count": 27
+    },
+    {
+      "name": "mithai",
+      "count": 272
+    },
+    {
+      "name": "modern indian",
+      "count": 23
+    },
+    {
+      "name": "momos",
+      "count": 262
+    },
+    {
+      "name": "mongolian",
+      "count": 1
+    },
+    {
+      "name": "mughlai",
+      "count": 383
+    },
+    {
+      "name": "naga",
+      "count": 3
+    },
+    {
+      "name": "nepalese",
+      "count": 9
+    },
+    {
+      "name": "north eastern",
+      "count": 10
+    },
+    {
+      "name": "north indian",
+      "count": 5024
+    },
+    {
+      "name": "oriya",
+      "count": 33
+    },
+    {
+      "name": "paan",
+      "count": 2
+    },
+    {
+      "name": "pan asian",
+      "count": 2
+    },
+    {
+      "name": "parsi",
+      "count": 3
+    },
+    {
+      "name": "pizza",
+      "count": 437
+    },
+    {
+      "name": "portuguese",
+      "count": 2
+    },
+    {
+      "name": "rajasthani",
+      "count": 40
+    },
+    {
+      "name": "raw meats",
+      "count": 1
+    },
+    {
+      "name": "roast chicken",
+      "count": 9
+    },
+    {
+      "name": "rolls",
+      "count": 384
+    },
+    {
+      "name": "russian",
+      "count": 1
+    },
+    {
+      "name": "salad",
+      "count": 190
+    },
+    {
+      "name": "sandwich",
+      "count": 213
+    },
+    {
+      "name": "seafood",
+      "count": 387
+    },
+    {
+      "name": "sindhi",
+      "count": 1
+    },
+    {
+      "name": "singaporean",
+      "count": 7
+    },
+    {
+      "name": "south american",
+      "count": 2
+    },
+    {
+      "name": "south indian",
+      "count": 2370
+    },
+    {
+      "name": "spanish",
+      "count": 8
+    },
+    {
+      "name": "sri lankan",
+      "count": 2
+    },
+    {
+      "name": "steak",
+      "count": 76
+    },
+    {
+      "name": "street food",
+      "count": 740
+    },
+    {
+      "name": "sushi",
+      "count": 8
+    },
+    {
+      "name": "tamil",
+      "count": 3
+    },
+    {
+      "name": "tea",
+      "count": 88
+    },
+    {
+      "name": "tex-mex",
+      "count": 9
+    },
+    {
+      "name": "thai",
+      "count": 196
+    },
+    {
+      "name": "tibetan",
+      "count": 65
+    },
+    {
+      "name": "turkish",
+      "count": 18
+    },
+    {
+      "name": "vegan",
+      "count": 1
+    },
+    {
+      "name": "vietnamese",
+      "count": 31
+    },
+    {
+      "name": "wraps",
+      "count": 8
+    }
+  ],
+  "listing_types": [
+    {
+      "name": "Buffet",
+      "count": 340
+    },
+    {
+      "name": "Cafes",
+      "count": 712
+    },
+    {
+      "name": "Delivery",
+      "count": 9315
+    },
+    {
+      "name": "Desserts",
+      "count": 1667
+    },
+    {
+      "name": "Dine-out",
+      "count": 8028
+    },
+    {
+      "name": "Drinks & nightlife",
+      "count": 423
+    },
+    {
+      "name": "Pubs and bars",
+      "count": 352
+    }
+  ],
+  "rest_types": [
+    {
+      "name": "Bakery",
+      "count": 491
+    },
+    {
+      "name": "Bar",
+      "count": 331
+    },
+    {
+      "name": "Beverage Shop",
+      "count": 436
+    },
+    {
+      "name": "Bhojanalya",
+      "count": 1
+    },
+    {
+      "name": "Cafe",
+      "count": 698
+    },
+    {
+      "name": "Casual Dining",
+      "count": 2554
+    },
+    {
+      "name": "Club",
+      "count": 6
+    },
+    {
+      "name": "Confectionery",
+      "count": 14
+    },
+    {
+      "name": "Delivery",
+      "count": 1667
+    },
+    {
+      "name": "Dessert Parlor",
+      "count": 741
+    },
+    {
+      "name": "Dhaba",
+      "count": 8
+    },
+    {
+      "name": "Fine Dining",
+      "count": 91
+    },
+    {
+      "name": "Food Court",
+      "count": 230
+    },
+    {
+      "name": "Food Truck",
+      "count": 28
+    },
+    {
+      "name": "Irani Cafee",
+      "count": 1
+    },
+    {
+      "name": "Kiosk",
+      "count": 67
+    },
+    {
+      "name": "Lounge",
+      "count": 84
+    },
+    {
+      "name": "Meat Shop",
+      "count": 1
+    },
+    {
+      "name": "Mess",
+      "count": 78
+    },
+    {
+      "name": "Microbrewery",
+      "count": 50
+    },
+    {
+      "name": "Pop Up",
+      "count": 1
+    },
+    {
+      "name": "Pub",
+      "count": 119
+    },
+    {
+      "name": "Quick Bites",
+      "count": 5415
+    },
+    {
+      "name": "Sweet Shop",
+      "count": 198
+    },
+    {
+      "name": "Takeaway",
+      "count": 786
+    }
+  ],
+  "tags": [
+    {
+      "name": "bar",
+      "count": 559
+    },
+    {
+      "name": "cafe",
+      "count": 699
+    },
+    {
+      "name": "dessert",
+      "count": 1388
+    },
+    {
+      "name": "family_friendly",
+      "count": 2732
+    },
+    {
+      "name": "fine_dining",
+      "count": 91
+    },
+    {
+      "name": "quick_service",
+      "count": 7411
+    }
+  ],
+  "ingestion": {
+    "rows_in": 51717,
+    "rows_after_row_checks": 51717,
+    "duplicate_rows_merged": 39268,
+    "restaurants_out": 12449,
+    "dropped": {
+      "missing_location": 0,
+      "missing_name": 0
+    },
+    "conflicting_duplicates": {
+      "rating": 1415,
+      "cost": 346,
+      "votes": 3931
+    },
+    "names_fixed_encoding": 65,
+    "location_spellings_merged": 0,
+    "missing_values": {
+      "rating": 3016,
+      "cost_for_two": 91,
+      "cuisines": 23
+    },
+    "budget_tiers": {
+      "low": 5115,
+      "medium": 4837,
+      "high": 2406,
+      "unknown": 91
+    },
+    "cost_outliers": 109
+  }
+}

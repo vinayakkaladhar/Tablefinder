@@ -25,6 +25,9 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+# The processed data is small (~4 MB) and is committed, so deploys need no ingestion run.
+!data/processed/restaurants.parquet
+!data/processed/meta.json
 
 # Editors / OS
 .vscode/
