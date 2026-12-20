@@ -2,8 +2,9 @@
 // for reduced motion (and test runs, which have no media queries) get the final layout at once.
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { Flip } from 'gsap/Flip'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, Flip)
 
 export const EASE = 'power3.out'
 
@@ -16,4 +17,4 @@ export function withMotion(setup: () => void): void {
   if (motionAllowed()) setup()
 }
 
-export { gsap, useGSAP }
+export { Flip, gsap, useGSAP }

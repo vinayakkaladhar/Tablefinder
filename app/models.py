@@ -105,6 +105,11 @@ class RankedPick(BaseModel):
     fit_highlights: list[str] = Field(
         description="2–4 very short facts from the data, e.g. 'Italian', '₹700 for two', '4.3★'."
     )
+    review: int | None = Field(
+        default=None,
+        description="Number (1 = first) of the candidate review that supports the explanation, "
+        "or null.",
+    )
 
 
 class LLMRecommendation(BaseModel):
@@ -129,6 +134,13 @@ class RecommendationItem(BaseModel):
     fit_highlights: list[str]
     ai_explanation: bool  # False when the explanation is the template fallback
     url: str | None = None
+    # Evidence from the dataset, shown next to the explanation so it can be checked.
+    popular_dishes: list[str] = Field(default_factory=list)  # what diners order most
+    review_snippets: list[str] = Field(default_factory=list)  # short diner review excerpts
+    # True when the AI explanation draws on review_snippets[0] (the model named it).
+    review_cited: bool = False
+    online_order: bool | None = None
+    book_table: bool | None = None
 
 
 class RecommendationResponse(BaseModel):

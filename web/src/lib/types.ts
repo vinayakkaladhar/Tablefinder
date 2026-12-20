@@ -47,6 +47,12 @@ export interface RecommendationItem {
   fit_highlights: string[]
   ai_explanation: boolean // false when the explanation is the template fallback
   url: string | null
+  // Evidence from the dataset, shown next to the explanation.
+  popular_dishes?: string[]
+  review_snippets?: string[]
+  review_cited?: boolean // the AI explanation draws on review_snippets[0]
+  online_order?: boolean | null
+  book_table?: boolean | null
 }
 
 export interface RecommendationResponse {

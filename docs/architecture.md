@@ -431,7 +431,8 @@ The `/meta/*` answers are loaded once per page load. If they cannot be loaded, t
 
 - Input corrections (e.g. "Showing results for Koramangala") and loosened filters, above the cards.
 - An "In short" card with the LLM summary, marked "AI-generated".
-- One card per recommendation: rank medallion, name, subtitle (cuisines · type · locality), rating and votes, cost for two, listing-type pills, the explanation, olive fit-highlight chips and "View on Zomato ↗".
+- One card per recommendation: rank medallion, name, subtitle (cuisines · type · locality), rating and votes, cost for two (with "Table booking" / "Online ordering" when the data says so), listing-type pills, the explanation, olive fit-highlight chips and "View on Zomato ↗".
+- **Evidence next to the explanation.** Each card shows what the explanation rests on, read from the dataset: the diner review the AI cited (as a quote right under the explanation), "Diners order" with up to 5 popular dishes, and the other review excerpts folded behind "Read diner reviews". The LLM sees two reviews per candidate and returns only a review *number* (`"review": 1`); the quote text always comes from the data, so the model cannot put words in a diner's mouth. A number the candidate does not have is ignored (the explanation stays), and a pick that fails the grounding check loses its citation along with its text. With the template fallback, the dishes and reviews are still shown, but no review is presented as the reason.
 - A missing rating or cost shows as "Not rated yet" / "Cost not available".
 - All text is rendered by React as text, never as HTML, so names and LLM output with HTML or Markdown show as plain text. Links are shown only for `https://` URLs and open in a new tab with `rel="noopener noreferrer"`.
 - A note when the results came from the fallback path ("AI explanations are unavailable right now…"), and a small note on any single card whose AI explanation was replaced by the template.

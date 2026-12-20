@@ -45,6 +45,11 @@ something the data does not cover (for example parking or wheelchair access), \
 say the data does not show it rather than guessing.
 - fit_highlights are 2–4 very short facts from the data, such as "Italian", \
 "₹700 for two", "4.3★ (1,820 votes)", "Table booking".
+- "review": if one of the candidate's reviews backs up your explanation, give its \
+number (1 for the first review in that candidate's "reviews", 2 for the second) and \
+credit the point to diners in your explanation, for example "diners mention the \
+dim, cosy lighting". The review is shown next to your explanation, so cite one only \
+if it really says what you claim. Otherwise use null. Do not copy reviews word for word.
 - Write in English, even if the notes are in another language.
 
 The summary:
@@ -68,7 +73,8 @@ Reply with a single JSON object and nothing else, exactly in this shape:
       "name": "<the same candidate's name, copied exactly>",
       "rank": 1,
       "explanation": "<1-2 sentences>",
-      "fit_highlights": ["<short fact>", "<short fact>"]
+      "fit_highlights": ["<short fact>", "<short fact>"],
+      "review": 1
     }
   ],
   "summary": "<2-3 sentences>"

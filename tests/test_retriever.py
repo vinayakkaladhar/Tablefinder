@@ -259,7 +259,7 @@ def test_compact_shape_is_json_safe():
         "reviews",
     }
     assert c["rating"] is None and c["cost_for_two"] is None and c["rest_type"] is None
-    assert len(c["reviews"]) == 1
+    assert len(c["reviews"]) == 2
     json.dumps(c)
 
 

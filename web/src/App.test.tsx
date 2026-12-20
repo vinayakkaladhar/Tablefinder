@@ -287,6 +287,63 @@ describe('searching', () => {
   })
 })
 
+describe('evidence', () => {
+  it('shows the cited review, dishes and services under the explanation', async () => {
+    replies.push(
+      json(
+        200,
+        response({
+          items: [
+            item(1, {
+              explanation: 'Diners mention the dim, cosy lighting.',
+              review_snippets: ['Dim lighting, very cosy.', 'Great beer.'],
+              review_cited: true,
+              popular_dishes: ['Nachos', 'Pesto Pizza'],
+              book_table: true,
+              online_order: true,
+            }),
+          ],
+        }),
+      ),
+    )
+    const user = await start()
+    await search(user)
+    const card = within(screen.getByRole('article'))
+    const quote = card.getByText('“Dim lighting, very cosy.”')
+    expect(quote.closest('figure')).toHaveTextContent('From a diner review')
+    expect(card.getByText('Nachos · Pesto Pizza')).toBeInTheDocument()
+    expect(card.getByText(/Table booking · Online ordering/)).toBeInTheDocument()
+    // The other review is folded away until asked for.
+    const more = card.getByText('Another diner review')
+    expect(card.getByText('“Great beer.”')).not.toBeVisible()
+    await user.click(more)
+    expect(card.getByText('“Great beer.”')).toBeVisible()
+  })
+
+  it('does not present an uncited review as the reason', async () => {
+    replies.push(
+      json(200, response({ items: [item(1, { review_snippets: ['Nice.', 'Good.'], review_cited: false, popular_dishes: [] })] })),
+    )
+    const user = await start()
+    await search(user)
+    const card = screen.getByRole('article')
+    expect(card.querySelector('figure')).toBeNull()
+    expect(within(card).getByText('Read 2 diner reviews')).toBeInTheDocument()
+    expect(card).not.toHaveTextContent('Diners order')
+  })
+
+  it('shows review text literally (UI-14)', async () => {
+    replies.push(
+      json(200, response({ items: [item(1, { review_snippets: ['<img src=x onerror=alert(1)> **wow**'], review_cited: true })] })),
+    )
+    const user = await start()
+    await search(user)
+    const card = screen.getByRole('article')
+    expect(card.querySelector('img')).toBeNull()
+    expect(card).toHaveTextContent('<img src=x onerror=alert(1)> **wow**')
+  })
+})
+
 describe('errors', () => {
   it('keeps the form usable when the API is unreachable (UI-01)', async () => {
     replies.push(new TypeError('Failed to fetch'))

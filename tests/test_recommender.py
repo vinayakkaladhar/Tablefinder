@@ -305,3 +305,52 @@ def test_listing_types_reach_prompt_and_items():
     assert [i.name for i in r.items] == ["Del"]
     assert r.items[0].listing_types == ["Delivery", "Dine-out"]
     assert '"listing_types": [\n  "Delivery"\n ]' in ranker.messages[0]  # resolved spelling
+
+
+# --- Evidence: dishes and diner reviews next to the explanation ---
+def cite(row, review, text="Diners mention it is good."):
+    p = pick(row, text)
+    p.review = review
+    return p
+
+
+def test_cited_review_shown_first(rows):
+    r = rec(rows, FakeRanker(picks=[cite(rows[0], 2)]), top_k=1)
+    item = r.items[0]
+    assert item.review_cited
+    assert item.review_snippets == ["Good.", "Nice."]  # review 2 moved to the front
+    assert item.popular_dishes == ["Dish A", "Dish B"]
+    assert item.online_order is True and item.book_table is False
+
+
+def test_no_citation_keeps_data_order(rows):
+    item = rec(rows, FakeRanker(picks=[cite(rows[0], None)]), top_k=1).items[0]
+    assert not item.review_cited and item.review_snippets == ["Nice.", "Good."]
+
+
+@pytest.mark.parametrize("number", [0, 3, 9, -1, True])
+def test_invalid_review_number_ignored(rows, number):
+    # Review 3 exists in the data but was not in the prompt (2 per candidate).
+    item = rec(rows, FakeRanker(picks=[cite(rows[0], number)]), top_k=1).items[0]
+    assert item.ai_explanation and item.explanation == "Diners mention it is good."
+    assert not item.review_cited and item.review_snippets == ["Nice.", "Good."]
+
+
+def test_ungrounded_pick_drops_citation(rows):
+    bad = cite(rows[0], 1, text="Only ₹99 for two, diners love it.")
+    item = rec(rows, FakeRanker(picks=[bad]), top_k=1).items[0]
+    assert not item.ai_explanation and not item.review_cited
+
+
+def test_fallback_still_shows_evidence(rows):
+    r = rec(rows, FakeRanker(outcome=RankerOutcome(failure="timeout")), top_k=1)
+    item = r.items[0]
+    assert not r.ai_generated and not item.review_cited
+    assert item.review_snippets == ["Nice.", "Good."] and item.popular_dishes == ["Dish A", "Dish B"]
+
+
+def test_prompt_asks_for_review_numbers(rows):
+    ranker = FakeRanker(picks=[pick(rows[0])])
+    rec(rows, ranker, top_k=1)
+    assert '"Nice."' in ranker.messages[0] and '"Good."' in ranker.messages[0]
+    assert '"Okay."' not in ranker.messages[0]  # only two reviews per candidate

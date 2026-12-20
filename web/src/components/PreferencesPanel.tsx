@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import {
   MAX_CUISINES,
   MAX_NOTES_CHARS,
@@ -10,6 +10,7 @@ import {
 import type { BudgetTier, Meta } from '../lib/types'
 import { Combobox } from './Combobox'
 import { Icon } from './Icon'
+import { Flip, motionAllowed, useGSAP } from '../lib/motion'
 
 interface Props {
   meta: Meta
@@ -32,6 +33,21 @@ export function PreferencesPanel({ meta, prefs, onChange, onSubmit, onReset, bus
     [meta.cuisines],
   )
   const budgets: (BudgetTier | null)[] = [null, ...meta.budgets.map((b) => b.value)]
+
+  // The amber highlight glides from the old budget option to the new one (GSAP Flip).
+  const budgetFlip = useRef<Flip.FlipState | null>(null)
+  const chooseBudget = (b: BudgetTier | null) => {
+    if (motionAllowed()) budgetFlip.current = Flip.getState('[data-flip-id="budget-indicator"]')
+    set('budget', b)
+  }
+  useGSAP(
+    () => {
+      const state = budgetFlip.current
+      budgetFlip.current = null
+      if (state) Flip.from(state, { targets: '[data-flip-id="budget-indicator"]', duration: 0.35, ease: 'power2.inOut' })
+    },
+    { dependencies: [prefs.budget] },
+  )
 
   return (
     <form
@@ -80,15 +96,22 @@ export function PreferencesPanel({ meta, prefs, onChange, onSubmit, onReset, bus
                   role="radio"
                   aria-checked={checked}
                   aria-label={budgetLabel(option)}
-                  onClick={() => set('budget', b)}
-                  className={`flex flex-col rounded-xl border px-3 py-2 text-left transition-colors ${
+                  onClick={() => chooseBudget(b)}
+                  className={`relative flex flex-col rounded-xl border px-3 py-2 text-left transition-colors ${
                     checked
-                      ? 'border-primary-container bg-primary-container/10 text-primary'
+                      ? 'border-transparent text-primary'
                       : 'border-outline-variant text-on-surface-variant hover:border-outline'
                   }`}
                 >
-                  <span className="text-label-lg">{name}</span>
-                  <span className={`text-label-sm ${checked ? 'text-primary/80' : 'text-outline'}`}>
+                  {checked && (
+                    <span
+                      data-flip-id="budget-indicator"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-px rounded-xl border border-primary-container bg-primary-container/10"
+                    />
+                  )}
+                  <span className="relative text-label-lg">{name}</span>
+                  <span className={`relative text-label-sm ${checked ? 'text-primary/80' : 'text-outline'}`}>
                     {range ?? 'No limit'}
                   </span>
                 </button>

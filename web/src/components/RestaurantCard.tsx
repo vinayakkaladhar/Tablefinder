@@ -1,5 +1,6 @@
 import { cardSubtitle, formatCost, safeUrl } from '../lib/format'
 import type { RecommendationItem } from '../lib/types'
+import { Evidence } from './Evidence'
 
 const num = new Intl.NumberFormat('en-IN')
 
@@ -8,6 +9,9 @@ export function RestaurantCard({ item, showFallbackNote }: { item: Recommendatio
   const url = safeUrl(item.url)
   const highlights = (item.fit_highlights ?? []).filter((h) => String(h).trim())
   const listing = (item.listing_types ?? []).filter((t) => String(t).trim())
+  const services = [item.book_table && 'Table booking', item.online_order && 'Online ordering'].filter(
+    (s): s is string => Boolean(s),
+  )
 
   return (
     <article className="card p-6 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-outline" aria-label={`#${item.rank} ${item.name}`}>
@@ -38,7 +42,12 @@ export function RestaurantCard({ item, showFallbackNote }: { item: Recommendatio
       <div className="my-4 border-t border-outline-variant" />
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-body-md font-semibold text-on-surface">{formatCost(item.cost_for_two)}</span>
+        <span className="text-body-md font-semibold text-on-surface">
+          {formatCost(item.cost_for_two)}
+          {services.length > 0 && (
+            <span className="ml-2 text-body-sm font-normal text-outline">· {services.join(' · ')}</span>
+          )}
+        </span>
         {listing.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             {listing.map((t) => (
@@ -54,6 +63,7 @@ export function RestaurantCard({ item, showFallbackNote }: { item: Recommendatio
       </div>
 
       <p className="mb-4 text-body-md break-words text-on-surface-variant">{item.explanation}</p>
+      <Evidence item={item} />
       {showFallbackNote && (
         <p className="-mt-2 mb-4 text-body-sm text-outline italic">
           Standard description: the AI explanation for this place was not usable.

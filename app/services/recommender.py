@@ -31,7 +31,7 @@ from app.models import (
 )
 from app.services.llm_ranker import LLMRanker, RankerOutcome
 from app.services.prompt_builder import build_user_message
-from app.services.retriever import RetrievalResult, Retriever
+from app.services.retriever import MAX_REVIEWS_IN_PROMPT, RetrievalResult, Retriever
 from app.utils.logging import get_request_id, new_request_id
 
 log = logging.getLogger(__name__)
@@ -40,6 +40,8 @@ MAX_EXPLANATION_CHARS = 400
 MAX_HIGHLIGHTS = 4
 MAX_HIGHLIGHT_CHARS = 40
 MAX_SUMMARY_CHARS = 600
+MAX_DISHES_SHOWN = 5
+MAX_REVIEWS_SHOWN = 2
 
 
 @dataclass
@@ -51,6 +53,8 @@ class PickStats:
     id_repaired: int = 0  # wrong or unknown ID, but the name named another candidate
     ungrounded: int = 0
     filled: int = 0
+    reviews_cited: int = 0
+    bad_review_refs: int = 0  # a review number the candidate does not have
 
     @property
     def dropped(self) -> int:
@@ -119,7 +123,7 @@ class Recommender:
         candidates = {r.restaurant_id: r for r in self._repo.get_by_ids(retrieval.candidate_ids)}
         by_name = _unique_names(candidates.values())
         stats = PickStats()
-        chosen: list[tuple[str, str | None, list[str] | None]] = []
+        chosen: list[tuple[str, str | None, list[str] | None, int | None]] = []
         seen: set[str] = set()
         # The list order is the ranking; the model's own `rank` numbers are ignored (L-26).
         for pick in rec.picks:
@@ -148,10 +152,14 @@ class Recommender:
             explanation: str | None = pick.explanation
             highlights: list[str] | None = pick.fit_highlights
             text = " ".join([pick.explanation, *pick.fit_highlights])
+            cited = cited_review(pick.review, restaurant)
+            if pick.review is not None and cited is None:
+                stats.bad_review_refs += 1  # the text stays; only the citation is dropped
             if grounding_problems(restaurant, text):
                 stats.ungrounded += 1  # wrong price/rating/votes: use the template (L-29)
-                explanation, highlights = None, None
-            chosen.append((rid, explanation, highlights))
+                explanation, highlights, cited = None, None, None
+            stats.reviews_cited += cited is not None
+            chosen.append((rid, explanation, highlights, cited))
             if len(chosen) == want:  # extra picks are ignored (L-23)
                 break
         stats.kept = len(chosen)
@@ -161,12 +169,12 @@ class Recommender:
                 break
             if rid not in seen:
                 seen.add(rid)
-                chosen.append((rid, None, None))
+                chosen.append((rid, None, None, None))
                 stats.filled += 1
 
         items = [
-            self._item(candidates[rid], rank, explanation, highlights)
-            for rank, (rid, explanation, highlights) in enumerate(chosen, 1)
+            self._item(candidates[rid], rank, explanation, highlights, cited)
+            for rank, (rid, explanation, highlights, cited) in enumerate(chosen, 1)
         ]
         return items, stats
 
@@ -176,9 +184,13 @@ class Recommender:
         rank: int,
         explanation: str | None,
         highlights: list[str] | None,
+        cited: int | None = None,
     ) -> RecommendationItem:
         text = (explanation or "").strip()
         ai = bool(text)
+        reviews = list(r.review_snippets)
+        if ai and cited is not None:  # the cited review first, so it sits by the explanation
+            reviews.insert(0, reviews.pop(cited))
         chips = [h.strip()[:MAX_HIGHLIGHT_CHARS] for h in (highlights or []) if h and h.strip()]
         return RecommendationItem(
             rank=rank,
@@ -196,6 +208,11 @@ class Recommender:
             fit_highlights=(chips or template_highlights(r))[:MAX_HIGHLIGHTS],
             ai_explanation=ai,
             url=r.url,
+            popular_dishes=list(r.popular_dishes)[:MAX_DISHES_SHOWN],
+            review_snippets=reviews[:MAX_REVIEWS_SHOWN],
+            review_cited=ai and cited is not None,
+            online_order=r.online_order,
+            book_table=r.book_table,
         )
 
     def _response(
@@ -238,6 +255,8 @@ class Recommender:
                     "picks_id_repaired": stats.id_repaired,
                     "picks_ungrounded": stats.ungrounded,
                     "picks_filled": stats.filled,
+                    "reviews_cited": stats.reviews_cited,
+                    "bad_review_refs": stats.bad_review_refs,
                 }
             },
         )
@@ -260,6 +279,17 @@ def _unique_names(restaurants: Iterable[Restaurant]) -> dict[str, str]:
     for r in restaurants:
         ids.setdefault(normalize_key(r.name), []).append(r.restaurant_id)
     return {name: found[0] for name, found in ids.items() if name and len(found) == 1}
+
+
+def cited_review(number: int | None, r: Restaurant) -> int | None:
+    """The model's 1-based review number → an index into r.review_snippets, if valid.
+
+    Only reviews the model was shown count (the first MAX_REVIEWS_IN_PROMPT).
+    """
+    if number is None or isinstance(number, bool):
+        return None
+    shown = min(len(r.review_snippets), MAX_REVIEWS_IN_PROMPT)
+    return number - 1 if 1 <= number <= shown else None
 
 
 def same_name(claimed: str, actual: str) -> bool:

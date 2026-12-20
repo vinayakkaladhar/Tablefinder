@@ -29,7 +29,7 @@ from app.services.normalizer import Normalizer
 
 RATING_STEP = 0.5
 MAX_DISHES_IN_PROMPT = 3
-MAX_REVIEWS_IN_PROMPT = 1
+MAX_REVIEWS_IN_PROMPT = 2
 
 # Loosening a budget adds the nearest tier(s); cheaper first for "medium" (R-43, R-44).
 _BUDGET_WIDEN: dict[str, tuple[str, ...]] = {
